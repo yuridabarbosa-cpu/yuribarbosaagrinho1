@@ -1,0 +1,699 @@
+/* ==========================================================================
+   1. VARIÁVEIS (:ROOT) E CONFIGURAÇÕES DE DESIGN CLEAN & BOLD
+   ========================================================================== */
+:root {
+    /* Paleta Orgânica Base */
+    --color-primary: #2d5a27;      /* Verde-oliva escuro robusto */
+    --color-primary-light: #46823c;/* Verde-oliva médio */
+    --color-accent: #d4a373;       /* Tom Areia/Bege quente */
+    --color-bg-light: #fefae0;     /* Branco fosco / Creme suave */
+    --color-bg-white: #ffffff;
+    --color-text-dark: #1c281a;    /* Grafite esverdeado profundo */
+    --color-text-muted: #556b2f;   /* Verde oliva acinzentado */
+    
+    /* Configurações Fluidas */
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    
+    /* Grid & Spacing */
+    --border-radius: 16px;
+    --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Escala de Fontes Base com clamp() */
+    --font-size-base: 1rem;
+}
+
+/* ==========================================================================
+   2. RESETS E REGRAS GERAIS
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg-white);
+    color: var(--color-text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+    border-radius: var(--border-radius);
+    object-fit: cover;
+}
+
+/* ==========================================================================
+   3. BARRA DE ACESSIBILIDADE
+   ========================================================================== */
+.accessibility-bar {
+    background-color: var(--color-text-dark);
+    color: var(--color-bg-light);
+    padding: 8px 0;
+    font-size: 0.875rem;
+}
+
+.accessibility-container {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+}
+
+.accessibility-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.accessibility-buttons button {
+    background: transparent;
+    border: 1px solid var(--color-bg-light);
+    color: var(--color-bg-light);
+    padding: 4px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.accessibility-buttons button:hover {
+    background-color: var(--color-bg-light);
+    color: var(--color-text-dark);
+}
+
+/* ==========================================================================
+   4. HEADER E NAVEGAÇÃO
+   ========================================================================== */
+.main-header {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.logo i {
+    font-size: 1.5rem;
+}
+
+.main-nav {
+    display: flex;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: clamp(16px, 3vw, 32px);
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--color-text-dark);
+    font-weight: 500;
+    transition: var(--transition);
+    position: relative;
+    padding: 8px 0;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--color-primary);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-primary);
+    transition: var(--transition);
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+    width: 100%;
+}
+
+/* Componente de Botão */
+.cta-button {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: var(--color-bg-white);
+    padding: 14px 28px;
+    border-radius: var(--border-radius);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-decoration: none;
+    border: 2px solid transparent;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+    cursor: pointer;
+    text-align: center;
+}
+
+.cta-button:hover {
+    background-color: var(--color-primary-light);
+    transform: translateY(-2px);
+}
+
+.button-secondary {
+    background-color: transparent;
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.button-secondary:hover {
+    background-color: var(--color-primary);
+    color: var(--color-bg-white);
+}
+
+.button-block {
+    display: block;
+    width: 100%;
+}
+
+/* ==========================================================================
+   5. SEÇÃO HERO (HOME)
+   ========================================================================== */
+.hero-section {
+    padding: clamp(40px, 8vw, 100px) 0;
+    background: linear-gradient(135deg, var(--color-bg-white) 0%, var(--color-bg-light) 100%);
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
+}
+
+.badge {
+    display: inline-block;
+    background-color: rgba(45, 90, 39, 0.1);
+    color: var(--color-primary);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    margin-bottom: 16px;
+}
+
+.hero-content h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--color-text-dark);
+    margin-bottom: 24px;
+}
+
+.hero-content p {
+    font-size: clamp(1rem, 1.2vw, 1.25rem);
+    color: var(--color-text-muted);
+    margin-bottom: 32px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.hero-image-wrapper {
+    position: relative;
+    box-shadow: var(--box-shadow);
+    border-radius: var(--border-radius);
+}
+
+.hero-img {
+    width: 100%;
+    height: clamp(300px, 45vh, 500px);
+}
+
+/* ==========================================================================
+   6. SEÇÃO DE DESTAQUES (PILAREES)
+   ========================================================================== */
+.pillars-section {
+    padding: 60px 0;
+    background-color: var(--color-bg-white);
+    margin-top: -40px;
+    position: relative;
+    z-index: 10;
+}
+
+.grid-pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: clamp(24px, 4vw, 40px);
+}
+
+.pillar-card {
+    background-color: var(--color-bg-white);
+    padding: 40px 32px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    border: 1px solid rgba(0,0,0,0.03);
+    transition: var(--transition);
+}
+
+.pillar-card:hover {
+    transform: translateY(-5px);
+}
+
+.pillar-icon {
+    font-size: 2.5rem;
+    color: var(--color-accent);
+    margin-bottom: 20px;
+}
+
+.pillar-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+    color: var(--color-text-dark);
+}
+
+.pillar-card p {
+    color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   7. NOSSA JORNADA (SOBRE NÓS)
+   ========================================================================== */
+.jornada-section {
+    padding: clamp(60px, 8vw, 120px) 0;
+    background-color: var(--color-bg-light);
+}
+
+.jornada-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: clamp(32px, 6vw, 80px);
+    align-items: center;
+}
+
+.jornada-img {
+    width: 100%;
+    height: clamp(350px, 50vh, 550px);
+    box-shadow: var(--box-shadow);
+}
+
+.section-title-badge {
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--color-accent);
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.jornada-content h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.3;
+    margin-bottom: 24px;
+}
+
+.jornada-content p {
+    margin-bottom: 20px;
+    color: var(--color-text-dark);
+    font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   8. DIÁRIO DE CULTIVO (CARROSSEL FLUIDO)
+   ========================================================================== */
+.diario-section {
+    padding: clamp(60px, 8vw, 120px) 0;
+    background-color: var(--color-bg-white);
+}
+
+.section-header-center {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 60px auto;
+}
+
+.section-header-center h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    margin-bottom: 16px;
+}
+
+.carousel-container {
+    position: relative;
+    overflow: hidden;
+    padding: 20px 0;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 32px;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.carousel-slide {
+    min-width: calc(33.333% - 22px);
+    flex-shrink: 0;
+    background: var(--color-bg-white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.03);
+}
+
+@media(max-width: 1024px) {
+    .carousel-slide { min-width: calc(50% - 16px); }
+}
+@media(max-width: 768px) {
+    .carousel-slide { min-width: 100%; }
+}
+
+.slide-img-wrapper {
+    height: 240px;
+    overflow: hidden;
+}
+
+.slide-img-wrapper img {
+    border-radius: 0;
+    width: 100%;
+    height: 100%;
+    transition: var(--transition);
+}
+
+.carousel-slide:hover .slide-img-wrapper img {
+    transform: scale(1.05);
+}
+
+.slide-body {
+    padding: 24px;
+}
+
+.slide-meta {
+    font-size: 0.85rem;
+    color: var(--color-accent);
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.slide-body h4 {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+    color: var(--color-text-dark);
+}
+
+.slide-body p {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+}
+
+.carousel-controls {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 40px;
+}
+
+.carousel-control-btn {
+    background-color: var(--color-bg-white);
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.25rem;
+    transition: var(--transition);
+    box-shadow: var(--box-shadow);
+}
+
+.carousel-control-btn:hover {
+    background-color: var(--color-primary);
+    color: var(--color-bg-white);
+}
+
+/* ==========================================================================
+   9. PERGUNTAS FREQUENTES (ACORDEÃO)
+   ========================================================================== */
+.faq-section {
+    padding: clamp(60px, 6vw, 100px) 0;
+    background-color: var(--color-bg-light);
+}
+
+.faq-container {
+    max-width: 800px;
+}
+
+.accordion-item {
+    background-color: var(--color-bg-white);
+    border-radius: var(--border-radius);
+    margin-bottom: 16px;
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+}
+
+.accordion-header {
+    width: 100%;
+    padding: 24px;
+    background: none;
+    border: none;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-text-dark);
+}
+
+.accordion-icon {
+    font-size: 1.25rem;
+    color: var(--color-primary);
+    transition: var(--transition);
+}
+
+.accordion-item.active .accordion-icon {
+    transform: rotate(180deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.accordion-content-inner {
+    padding: 0 24px 24px 24px;
+    color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   10. FALE CONOSCO (CONTATO)
+   ========================================================================== */
+.contato-section {
+    padding: clamp(60px, 8vw, 120px) 0;
+    background-color: var(--color-bg-white);
+}
+
+.contato-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: clamp(32px, 6vw, 80px);
+}
+
+.contato-info h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    margin-bottom: 24px;
+}
+
+.contato-info p {
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+}
+
+.contato-channels {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.channel-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.channel-item i {
+    font-size: 1.75rem;
+    color: var(--color-primary);
+    background-color: var(--color-bg-light);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.channel-item h4 {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    color: var(--color-text-dark);
+}
+
+.channel-item p {
+    margin-bottom: 0;
+    font-size: 1rem;
+}
+
+.social-links h4 {
+    font-family: var(--font-heading);
+    margin-bottom: 16px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 16px;
+}
+
+.social-icons a {
+    color: var(--color-primary);
+    background-color: var(--color-bg-light);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 1.25rem;
+    transition: var(--transition);
+}
+
+.social-icons a:hover {
+    background-color: var(--color-primary);
+    color: var(--color-bg-white);
+    transform: translateY(-3px);
+}
+
+.contato-form-wrapper {
+    background-color: var(--color-bg-white);
+    padding: clamp(24px, 4vw, 48px);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    border: 1px solid rgba(0,0,0,0.03);
+}
+
+.contato-form .form-group {
+    margin-bottom: 20px;
+}
+
+.contato-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.contato-form input,
+.contato-form select,
+.contato-form textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: var(--transition);
+    background-color: #f8fafc;
+}
+
+.contato-form input:focus,
+.contato-form select:focus,
+.contato-form textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background-color: var(--color-bg-white);
+}
+
+/* ==========================================================================
+   11. FOOTER
+   ========================================================================== */
+.main-footer {
+    background-color: var(--color-text-dark);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 40px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.footer-bottom p {
+    margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   12. BLINDAGEM DE MODO DE CONTRASTE (ALTA ESPECIFICIDADE)
+   ========================================================================== */
+body.high-contrast, body.high-contrast *:not(i):not(.icon) {
+    background-color: #000 !important;
+    color: #fff !important;
+    border: 1px solid #ff0 !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+body.high-contrast a, body.high-contrast button {
+    color: #ff0 !important;
+    text-decoration: underline !important;
+    font-weight: bold !important;
+}
